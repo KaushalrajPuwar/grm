@@ -184,9 +184,9 @@
             "registers": [
                 {
                     "attributes": {
-                        "aadhaar_last4": "4412",
+                        "national_id_last4": "4412",
                         "bank_account_masked": "XXXXXX7788",
-                        "bank_seeded_aadhaar_last4": "4412"
+                        "bank_seeded_national_id_last4": "4412"
                     },
                     "foundationalId": "FID1122334455",
                     "functionalRecordId": "PBMS-REC-0044",

@@ -76,13 +76,13 @@
             "totalDisbursementQuantity": 300.0,
             "subsidyReleaseStatus": "BLOCKED",
             "blocker": {
-                "blockerCode": "AADHAAR_SEED_MISMATCH",
+                "blockerCode": "NATIONAL_ID_SEED_MISMATCH",
                 "blockerRaisedDate": "2026-10-20",
-                "blockerDescription": "Subsidy release requires a valid Aadhaar seeding against the bank account receiving the credit. The Aadhaar number on the social registry record does not match the Aadhaar seeded at the beneficiary bank for this programme.",
+                "blockerDescription": "Subsidy release requires a valid National_ID seeding against the bank account receiving the credit. The National_ID number on the social registry record does not match the National_ID seeded at the beneficiary bank for this programme.",
                 "resolutionOptionsAvailable": [
                     {
-                        "option": "aadhaar_reseed",
-                        "label": "Re-seed Aadhaar at the bank and request re-verification",
+                        "option": "national_id_reseed",
+                        "label": "Re-seed National_ID at the bank and request re-verification",
                         "expectedDurationDays": 7,
                         "requiresBeneficiaryAction": true
                     },
@@ -303,9 +303,9 @@
             "registers": [
                 {
                     "attributes": {
-                        "aadhaar_last4": "7788",
+                        "national_id_last4": "7788",
                         "bank_account_masked": "XXXXXX4321",
-                        "bank_seeded_aadhaar_last4": "9912"
+                        "bank_seeded_national_id_last4": "9912"
                     },
                     "foundationalId": "FID9988776655",
                     "functionalRecordId": "PBMS-REC-0011",

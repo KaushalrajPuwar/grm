@@ -319,7 +319,7 @@ def main() -> int:
         check(f"{label} answer has no markdown", "**" not in answer and "*" not in answer)
         check(f"{label} answer has no parentheses", "(" not in answer and ")" not in answer)
         check(f"{label} answer has no currency symbol", "\u20b9" not in answer)
-    check("answer names the cause", "aadhaar" in blocked["reply"].lower())
+    check("answer names the cause", re.search(r"national[\s_-]?id", blocked["reply"], re.I) is not None)
     check("answer names the amount", "300" in blocked["reply"])
     # Phrasing varies; grievance, ticket and complaint all name the same route.
     check(

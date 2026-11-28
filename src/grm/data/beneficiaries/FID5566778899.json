@@ -213,9 +213,9 @@
             "registers": [
                 {
                     "attributes": {
-                        "aadhaar_last4": "6621",
+                        "national_id_last4": "6621",
                         "bank_account_masked": "XXXXXX3344",
-                        "bank_seeded_aadhaar_last4": "6621"
+                        "bank_seeded_national_id_last4": "6621"
                     },
                     "foundationalId": "FID5566778899",
                     "functionalRecordId": "PBMS-REC-0055",

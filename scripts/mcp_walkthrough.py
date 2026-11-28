@@ -237,7 +237,7 @@ def main() -> int:
     )
     say(f"agent({blocked['owner']})", blocked["reply"])
     check(f"answered by {analysis_owner}", blocked["owner"] == analysis_owner)
-    check("names the Aadhaar mismatch", "aadhaar" in blocked["reply"].lower())
+    check("names the National_ID mismatch", re.search(r"national[\s_-]?id", blocked["reply"], re.I) is not None)
     check("names the amount held", "300" in blocked["reply"])
     check(
         "offers a way to resolve it",

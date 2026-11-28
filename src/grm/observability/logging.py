@@ -38,7 +38,7 @@ REDACT_KEYS = frozenset(
         "expected_otp",
         "otp",
         "code",
-        "aadhaar_last4",
+        "national_id_last4",
     }
 )
 

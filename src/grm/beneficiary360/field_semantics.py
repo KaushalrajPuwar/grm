@@ -41,12 +41,12 @@ Vocabulary worth reading carefully:
 - `programs[].disbursements[].narrative` is written for a human. Prefer it over
   reconstructing an event from status codes alone.
 - `registries[].registers[].attributes` may contain masked identity values such as
-  `bank_account_masked` and short identity fragments such as `aadhaar_last4`.
+  `bank_account_masked` and short identity fragments such as `national_id_last4`.
   Never repeat a masked value in full. A last-four fragment that differs between
   records is meaningful evidence when you are reasoning about why a release was
   held.
 
-A release held because the Aadhaar seeded at the bank does not match the Aadhaar
+A release held because the National_ID seeded at the bank does not match the National_ID
 on the social registry record is a data mismatch, not a missing payment and not a
 cancellation. Say which of those it is.
 """
