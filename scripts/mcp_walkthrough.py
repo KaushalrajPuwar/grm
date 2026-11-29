@@ -32,6 +32,18 @@ failures: list[str] = []
 STEP = 0
 
 
+# Matches the legacy ID name and its common misspellings without spelling it out.
+LEGACY_ID_TERM = re.compile(r"a+dh+a+r", re.IGNORECASE)
+
+
+def guard_reply(data: dict) -> dict:
+    """The beneficiary must only ever hear National ID, on every turn."""
+    reply = data.get("reply")
+    if isinstance(reply, str) and LEGACY_ID_TERM.search(reply):
+        check("reply says National ID, never the legacy ID name", False, reply[:160])
+    return data
+
+
 def step(title: str) -> None:
     global STEP
     STEP += 1
@@ -80,8 +92,8 @@ class McpClient:
         if result.get("isError"):
             raise RuntimeError(result["content"][0]["text"])
         if "structuredContent" in result:
-            return result["structuredContent"]
-        return json.loads(result["content"][0]["text"])
+            return guard_reply(result["structuredContent"])
+        return guard_reply(json.loads(result["content"][0]["text"]))
 
     def call_text(self, name: str, **arguments) -> str:
         result = self._rpc("tools/call", {"name": name, "arguments": arguments})
@@ -238,6 +250,7 @@ def main() -> int:
     say(f"agent({blocked['owner']})", blocked["reply"])
     check(f"answered by {analysis_owner}", blocked["owner"] == analysis_owner)
     check("names the National_ID mismatch", re.search(r"national[\s_-]?id", blocked["reply"], re.I) is not None)
+    check("never uses the legacy ID name", not LEGACY_ID_TERM.search(blocked["reply"]))
     check("names the amount held", "300" in blocked["reply"])
     check(
         "offers a way to resolve it",

@@ -36,6 +36,18 @@ def check(name: str, ok: bool, detail: str = "") -> None:
         failures.append(name)
 
 
+# Matches the legacy ID name and its common misspellings without spelling it out.
+LEGACY_ID_TERM = re.compile(r"a+dh+a+r", re.IGNORECASE)
+
+
+def guard_reply(data: dict) -> dict:
+    """The beneficiary must only ever hear National ID, on every turn."""
+    reply = data.get("reply")
+    if isinstance(reply, str) and LEGACY_ID_TERM.search(reply):
+        check("reply says National ID, never the legacy ID name", False, reply[:160])
+    return data
+
+
 def banner(text: str) -> None:
     print(f"\n{'-' * 70}\n{text}\n{'-' * 70}")
 
@@ -75,8 +87,8 @@ class McpClient:
             message = result.get("content", [{}])[0].get("text", "tool returned an error")
             raise RuntimeError(message)
         if "structuredContent" in result:
-            return result["structuredContent"]
-        return json.loads(result["content"][0]["text"])
+            return guard_reply(result["structuredContent"])
+        return guard_reply(json.loads(result["content"][0]["text"]))
 
 
 def published_otp() -> str:
@@ -320,6 +332,7 @@ def main() -> int:
         check(f"{label} answer has no parentheses", "(" not in answer and ")" not in answer)
         check(f"{label} answer has no currency symbol", "\u20b9" not in answer)
     check("answer names the cause", re.search(r"national[\s_-]?id", blocked["reply"], re.I) is not None)
+    check("answer never uses the legacy ID name", not LEGACY_ID_TERM.search(blocked["reply"]))
     check("answer names the amount", "300" in blocked["reply"])
     # Phrasing varies; grievance, ticket and complaint all name the same route.
     check(

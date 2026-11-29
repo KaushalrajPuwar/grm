@@ -49,4 +49,7 @@ Vocabulary worth reading carefully:
 A release held because the National_ID seeded at the bank does not match the National_ID
 on the social registry record is a data mismatch, not a missing payment and not a
 cancellation. Say which of those it is.
+
+Call this identifier the National ID when you speak to the beneficiary. Do not
+substitute any country-specific name for it, even if the programme looks familiar.
 """
